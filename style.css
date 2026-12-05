@@ -52,3 +52,5 @@ footer{text-align:center;padding:1.5rem;color:var(--muted);border-top:1px solid 
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 .book img{width:100%;height:auto;aspect-ratio:5/7;object-fit:cover;border-radius:.2rem;margin-bottom:.4rem;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.contact-info p{margin:.2rem 0}
+.map{display:block;width:100%;max-width:720px;height:320px;border:2px solid var(--line);border-radius:.4rem;margin:1rem 0 1.5rem}

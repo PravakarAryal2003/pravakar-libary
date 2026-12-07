@@ -1,4 +1,5 @@
 "use strict";
+// Pravakar Library: shared client-side script for all pages.
 const BOOKS = [
  {id:1,title:"Nineteen Eighty-Four",author:"George Orwell",genre:"Classic",c:"#8d3b2e",isbn:"9780451524935"},
  {id:2,title:"Dune",author:"Frank Herbert",genre:"Science Fiction",c:"#c58b2b",isbn:"9780441172719"},
@@ -13,11 +14,13 @@ const BOOKS = [
  {id:11,title:"Project Hail Mary",author:"Andy Weir",genre:"Science Fiction",c:"#5b3f8c",isbn:"9780593135204"},
  {id:12,title:"The Pragmatic Programmer",author:"Hunt and Thomas",genre:"Technology",c:"#3d4f6b",isbn:"9780135957059"}
 ];
+// Covers are self-created SVGs. Set to true to load real covers from Open Library instead.
 const USE_OPEN_LIBRARY = false;
 const LOAN_DAYS = 14, DAY = 864e5;
 const $ = (s) => document.querySelector(s);
 const title = (id) => BOOKS.find(b => b.id === id).title;
 
+// ---- state (saved in localStorage, shared by every page) ----
 let state = {loans:{}, reserved:[], seeded:false};
 try { state = JSON.parse(localStorage.getItem("lib")) || state; } catch (e) { /* storage blocked */ }
 if (!state.seeded) { [2,5,10].forEach(id => state.loans[id] = {due:Date.now() + 5*DAY, other:true}); state.seeded = true; }
@@ -27,6 +30,7 @@ const mine = (id) => state.loans[id] && !state.loans[id].other;
 
 function say(msg){ const s = $("#status"); if (s) s.textContent = msg; }
 
+// ---- book cards ----
 function cover(b, img){
   img.src = `book${b.id}.svg`;
   if (USE_OPEN_LIBRARY) {
@@ -56,6 +60,7 @@ function giveBack(id){ delete state.loans[id]; save(); refresh(`Returned "${titl
 function renew(id){ state.loans[id].due += 7*DAY; save(); refresh(`Renewed "${title(id)}" for 7 more days.`); }
 function cancelRes(id){ state.reserved = state.reserved.filter(x => x !== id); save(); refresh("Reservation cancelled."); }
 
+// ---- catalogue and home shelves ----
 function renderShelves(){
   document.querySelectorAll("[data-shelf]").forEach(shelf => {
     let list = BOOKS;
@@ -88,15 +93,18 @@ function renderLoans(){
 }
 function refresh(msg){ renderShelves(); renderLoans(); if (msg) say(msg); }
 
+// ---- catalogue filters (also reads ?q= from the home page search) ----
 if ($("#genre")) {
   [...new Set(BOOKS.map(b => b.genre))].sort().forEach(g => $("#genre").append(new Option(g, g)));
   const q = new URLSearchParams(location.search).get("q"); if (q) $("#q").value = q;
   ["#q","#genre","#avail"].forEach(s => $(s).addEventListener("input", renderShelves));
 }
 
+// ---- mobile menu ----
 const menuBtn = $("#menuBtn");
 if (menuBtn) menuBtn.onclick = () => { const open = $("#nav").classList.toggle("open"); menuBtn.setAttribute("aria-expanded", open); };
 
+// ---- form validation with clear messages ----
 function check(form, rules, msgEl, okText){
   if (!form) return;
   form.addEventListener("submit", e => {
@@ -115,6 +123,7 @@ const isEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 check($("#joinForm"), [["name", v => v.length >= 2, "Enter your full name."], ["email", isEmail, "Enter a valid email, like name@example.com."], ["pass", v => v.length >= 8 && /\d/.test(v), "Use at least 8 characters, including one number."]], "#joinMsg", "Welcome! Your membership has been created (demo only, nothing is sent or stored).");
 check($("#contactForm"), [["cname", v => v.length >= 2, "Enter your name."], ["cemail", isEmail, "Enter a valid email address."], ["cmsg", v => v.length >= 10, "Write at least 10 characters."]], "#contactMsg", "Thanks. Your message has been sent (demo only).");
 
+// ---- gallery lightbox ----
 const thumbs = [...document.querySelectorAll(".thumb")], box = $("#lightbox");
 if (box && thumbs.length) {
   let cur = 0;

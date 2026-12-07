@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Search and filter the library catalogue.">
+<title>Catalogue | Pravakar Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">Pravakar Library</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="catalogue.html" aria-current="page">Catalogue</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="my-loans.html">My loans <span class=badge id=loanCount aria-label="books on loan">0</span></a></li><li><a href="join.html">Join</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+</header>
+<main id="main" tabindex="-1">
+<h1>Catalogue</h1>
+<form class="filters" role="search" onsubmit="return false">
+  <div><label for="q">Search</label><input id="q" type="search" placeholder="Title or author"></div>
+  <div><label for="genre">Genre</label><select id="genre"><option value="">All genres</option></select></div>
+  <div><label for="avail">Availability</label><select id="avail"><option value="">All books</option><option value="in">Available now</option><option value="out">On loan</option></select></div>
+</form>
+<p id="resultCount" role="status" aria-live="polite"></p>
+<p id="status" class="notice" role="status" aria-live="polite"></p>
+<div class="shelf" data-shelf="all"></div>
+</main>
+<footer class="site-footer">
+  <section aria-label="Contact details">
+    <h2>Pravakar Library</h2>
+    <p>KOI, Sydney NSW 2000</p>
+    <p><a href="mailto:hello@pravakarlibrary.example">hello@pravakarlibrary.example</a></p>
+  </section>
+  <nav aria-label="Footer"><ul><li><a href="index.html">Home</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="my-loans.html">My loans</a></li><li><a href="join.html">Join</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+  <section aria-label="Social media">
+    <h2>Follow us</h2>
+    <ul><li><a href="https://www.facebook.com/">Facebook</a></li><li><a href="https://www.instagram.com/">Instagram</a></li></ul>
+  </section>
+  <p class="legal">&copy; 2026 Pravakar Library. Student project for ICT726. Illustrations are self-created.</p>
+</footer>
+</body>
+</html>

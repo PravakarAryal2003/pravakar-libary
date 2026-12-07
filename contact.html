@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Contact Pravakar Library.">
+<title>Contact | Pravakar Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">Pravakar Library</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="my-loans.html">My loans <span class=badge id=loanCount aria-label="books on loan">0</span></a></li><li><a href="join.html">Join</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul></nav>
+</header>
+<main id="main" tabindex="-1">
+<h1>Contact us</h1><p>Ask a librarian, suggest a title or report a problem.</p>
+<section aria-labelledby="findTitle"><h2 id="findTitle">Find us</h2>
+<ul class="contact-list"><li><strong>Address:</strong> KOI, Sydney NSW 2000</li><li><strong>Email:</strong> <a href="mailto:hello@pravakarlibrary.example">hello@pravakarlibrary.example</a></li>
+<li><strong>Social:</strong> <a href="https://www.facebook.com/">Facebook</a>, <a href="https://www.instagram.com/">Instagram</a></li><li><strong>Hours:</strong> Mon to Fri 9:00 am to 7:00 pm, Sat 10:00 am to 4:00 pm</li></ul>
+<iframe class="map" title="Map showing the library location in Sydney CBD" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=151.2000%2C-33.8740%2C151.2180%2C-33.8640&amp;layer=mapnik&amp;marker=-33.8688%2C151.2093"></iframe></section>
+<section aria-labelledby="formTitle"><h2 id="formTitle">Send us a message</h2>
+<form id="contactForm" novalidate>
+<div class="field"><label for="cname">Name</label><input id="cname" type="text" required aria-describedby="cnameErr" minlength=2 autocomplete="name"><span class="err" id="cnameErr"></span></div><div class="field"><label for="cemail">Email</label><input id="cemail" type="email" required aria-describedby="cemailErr"  autocomplete="email"><span class="err" id="cemailErr"></span></div><div class="field"><label for="cmsg">Message</label><textarea id="cmsg" rows="5" required aria-describedby="cmsgErr"></textarea><span class="err" id="cmsgErr"></span></div>
+<button type="submit">Send message</button><p id="contactMsg" role="status" aria-live="polite"></p></form></section>
+</main>
+<footer class="site-footer">
+  <section aria-label="Contact details">
+    <h2>Pravakar Library</h2>
+    <p>KOI, Sydney NSW 2000</p>
+    <p><a href="mailto:hello@pravakarlibrary.example">hello@pravakarlibrary.example</a></p>
+  </section>
+  <nav aria-label="Footer"><ul><li><a href="index.html">Home</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="my-loans.html">My loans</a></li><li><a href="join.html">Join</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+  <section aria-label="Social media">
+    <h2>Follow us</h2>
+    <ul><li><a href="https://www.facebook.com/">Facebook</a></li><li><a href="https://www.instagram.com/">Instagram</a></li></ul>
+  </section>
+  <p class="legal">&copy; 2026 Pravakar Library. Student project for ICT726. Illustrations are self-created.</p>
+</footer>
+</body>
+</html>

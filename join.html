@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Join Pravakar Library.">
+<title>Join | Pravakar Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">Pravakar Library</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="my-loans.html">My loans <span class=badge id=loanCount aria-label="books on loan">0</span></a></li><li><a href="join.html" aria-current="page">Join</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+</header>
+<main id="main" tabindex="-1">
+<h1>Join the library</h1>
+<form id="joinForm" novalidate>
+<div class="field"><label for="name">Full name</label><input id="name" type="text" required aria-describedby="nameErr" minlength=2 autocomplete="name"><span class="err" id="nameErr"></span></div><div class="field"><label for="email">Email</label><input id="email" type="email" required aria-describedby="emailErr"  autocomplete="email"><span class="err" id="emailErr"></span></div><div class="field"><label for="pass">Password (8+ characters, one number)</label><input id="pass" type="password" required aria-describedby="passErr" minlength=8 autocomplete="new-password"><span class="err" id="passErr"></span></div>
+<button type="submit">Create membership</button><p id="joinMsg" role="status" aria-live="polite"></p></form>
+<p class="note">Demo only. No real data is collected or stored.</p>
+</main>
+<footer class="site-footer">
+  <section aria-label="Contact details">
+    <h2>Pravakar Library</h2>
+    <p>KOI, Sydney NSW 2000</p>
+    <p><a href="mailto:hello@pravakarlibrary.example">hello@pravakarlibrary.example</a></p>
+  </section>
+  <nav aria-label="Footer"><ul><li><a href="index.html">Home</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="my-loans.html">My loans</a></li><li><a href="join.html">Join</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+  <section aria-label="Social media">
+    <h2>Follow us</h2>
+    <ul><li><a href="https://www.facebook.com/">Facebook</a></li><li><a href="https://www.instagram.com/">Instagram</a></li></ul>
+  </section>
+  <p class="legal">&copy; 2026 Pravakar Library</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Pravakar Library: browse, borrow and reserve books online.">
+<title>Home | Pravakar Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <a class="brand" href="index.html">Pravakar Library</a>
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="my-loans.html">My loans <span class=badge id=loanCount aria-label="books on loan">0</span></a></li><li><a href="join.html">Join</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero-text">
+    <h1 id="heroTitle">Pravakar Library</h1>
+    <p class="lead">Pravakar Library is a friendly community library where members can browse our catalogue, check which books are available, and borrow or reserve titles online. Manage your loans, join for free, and find your next great read in minutes.</p>
+    <form class="hero-search" role="search" action="catalogue.html" method="get">
+      <label for="heroQ">Search by title, author or genre</label>
+      <div><input id="heroQ" name="q" type="search" placeholder="e.g. Orwell, science fiction"><button type="submit">Search</button></div>
+    </form>
+  </div>
+  <img class="hero-img" src="images/hero.svg" alt="Illustration of tall library shelves full of colourful books" width="600" height="400">
+</section>
+<p id="status" class="notice" role="status" aria-live="polite"></p>
+<section aria-labelledby="newTitle"><h2 id="newTitle">New on the shelves</h2><div class="shelf" data-shelf="new"></div></section>
+<section aria-labelledby="whyTitle"><h2 id="whyTitle">What you can do</h2>
+  <ul class="features">
+    <li>Search the whole catalogue by title, author or genre</li><li>See at a glance which books are available</li>
+    <li>Borrow a book and get a clear due date</li><li>Reserve a book that is already on loan</li>
+    <li>Renew or return books from your loans page</li><li>Join free and visit us any day we are open</li>
+  </ul></section>
+<section aria-labelledby="hoursTitle"><h2 id="hoursTitle">Opening hours</h2>
+<table class="hours"><caption class="sr-only">Library opening hours</caption>
+<tr><th scope="row">Monday to Friday</th><td>9:00 am to 7:00 pm</td></tr>
+<tr><th scope="row">Saturday</th><td>10:00 am to 4:00 pm</td></tr>
+<tr><th scope="row">Sunday</th><td>Closed</td></tr></table></section>
+</main>
+<footer class="site-footer">
+  <section aria-label="Contact details">
+    <h2>Pravakar Library</h2>
+    <p>KOI, Sydney NSW 2000</p>
+    <p><a href="mailto:hello@pravakarlibrary.example">hello@pravakarlibrary.example</a></p>
+  </section>
+  <nav aria-label="Footer"><ul><li><a href="index.html">Home</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="my-loans.html">My loans</a></li><li><a href="join.html">Join</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+  <section aria-label="Social media">
+    <h2>Follow us</h2>
+    <ul><li><a href="https://www.facebook.com/">Facebook</a></li><li><a href="https://www.instagram.com/">Instagram</a></li></ul>
+  </section>
+  <p class="legal">&copy; 2026 Pravakar Library. Student project for ICT726. Illustrations are self-created.</p>
+</footer>
+</body>
+</html>
